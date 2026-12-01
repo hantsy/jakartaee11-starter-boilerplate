@@ -40,7 +40,7 @@
         <shrinkwrap-resolver-bom.version>3.3.7</shrinkwrap-resolver-bom.version>
         <junit-jupiter.version>6.1.3</junit-jupiter.version>
         <assertj.version>3.27.7</assertj.version>
-        <awaitility.version>4.3.0</awaitility.version>
+        <awaitility.version>4.4.0</awaitility.version>
 
         <!-- Glassfish server -->
         <glassfish.version>8.0.5</glassfish.version>
@@ -61,7 +61,7 @@
         <resteasy.version>7.0.6.Final</resteasy.version>
       
         <!-- Hibernate 7.0.0 or higher implements JPA 3.2 -->
-        <hibernate.version>7.4.16.Final</hibernate.version>
+        <hibernate.version>7.4.17.Final</hibernate.version>
       
         <!-- WildFly QBN support -->
         <jakarta-data-qbn-tools.version>1.0.0</jakarta-data-qbn-tools.version>
