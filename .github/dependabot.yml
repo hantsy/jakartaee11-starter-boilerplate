@@ -1,7 +1,5 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# The first matching group wins, so server-specific adapters are listed before arquillian.
 
 version: 2
 updates:
@@ -9,8 +7,52 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
-  - package-ecosystem: "maven" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: maven
+    directory: "/"
     schedule:
-      interval: "daily"
+      interval: daily
+    # One open PR per group, plus room for anything that does not match.
+    open-pull-requests-limit: 10
+    groups:
+      maven:
+        patterns:
+          - "org.apache.maven.plugins:*"
+          - "org.apache.maven:*"
+          - "org.codehaus.cargo:*"
+      jakarta:
+        patterns:
+          - "jakarta.*"
+      glassfish:
+        patterns:
+          - "org.glassfish*"
+          - "org.eclipse.persistence*"
+      payara:
+        patterns:
+          - "fish.payara*"
+      wildfly:
+        patterns:
+          - "org.wildfly*"
+          - "org.jboss.resteasy*"
+          - "org.hibernate*"
+      openliberty:
+        patterns:
+          - "io.openliberty*"
+          - "org.apache.derby:*"
+      arquillian:
+        patterns:
+          - "org.jboss.arquillian*"
+          - "org.jboss.shrinkwrap*"
+          - "io.github.hantsy.arquillian:*"
+      testing:
+        patterns:
+          - "org.junit*"
+          - "org.assertj*"
+          - "org.awaitility*"
+          - "org.jacoco*"
+          - "org.ow2.asm*"
+          - "org.sonarsource*"
